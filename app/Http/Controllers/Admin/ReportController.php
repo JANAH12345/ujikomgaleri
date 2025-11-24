@@ -35,10 +35,12 @@ class ReportController extends Controller
                 $recentUsers = collect();
             }
             
-            // Get photos
+            // Get photos (all photos with a stored filename)
             $photos = collect();
             try {
-                $photos = GalleryItem::whereNotNull('filename')->limit(100)->get();
+                $photos = GalleryItem::whereNotNull('filename')
+                    ->orderByDesc('created_at')
+                    ->get();
             } catch (\Exception $e) {
                 $photos = collect();
             }

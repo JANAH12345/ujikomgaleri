@@ -8,7 +8,7 @@
           <div class="vm-subtitle">Unggah, ubah, dan hapus foto galeri sekolah</div>
       </div>
       <div class="ms-3 d-none d-md-block">
-          <a href="{{ route('admin.gallery.create') }}" class="btn btn-primary">+ Upload Foto</a>
+          <a href="{{ route('admin.gallery.create') }}" class="btn btn-primary btn-pill">+ Upload Foto</a>
       </div>
     </div>
   </div>
@@ -46,6 +46,6 @@
     </div>
 </div>
 <div class="mt-3 d-md-none">
-    <a href="{{ route('admin.gallery.create') }}" class="btn btn-primary w-100">+ Upload Foto</a>
+    <a href="{{ route('admin.gallery.create') }}" class="btn btn-primary btn-pill w-100">+ Upload Foto</a>
 </div>
 @endsection

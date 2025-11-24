@@ -168,17 +168,28 @@ class GalleryCategoryController extends Controller
     {
         $validated = $request->validate(['name' => 'required|string|max:100']);
         
-        $categories = $this->getCategories();
+        $umbrellaCategories = $this->getUmbrellaCategories();
+        if (!is_array($umbrellaCategories)) {
+            $umbrellaCategories = [];
+        }
+
         $name = trim($validated['name']);
-        
-        // Cek duplikasi
-        if (in_array($name, $categories)) {
-            return back()->with('error', 'Kategori "' . $name . '" sudah ada');
+
+        $isAssoc = array_keys($umbrellaCategories) !== range(0, count($umbrellaCategories) - 1);
+
+        if ($isAssoc) {
+            if (array_key_exists($name, $umbrellaCategories)) {
+                return back()->with('error', 'Kategori "' . $name . '" sudah ada');
+            }
+            $umbrellaCategories[$name] = [];
+        } else {
+            if (in_array($name, $umbrellaCategories, true)) {
+                return back()->with('error', 'Kategori "' . $name . '" sudah ada');
+            }
+            $umbrellaCategories[] = $name;
         }
         
-        $categories[] = $name;
-        
-        if ($this->saveCategories($categories)) {
+        if ($this->saveUmbrellaCategories($umbrellaCategories)) {
             return back()->with('status', 'Kategori "' . $name . '" berhasil ditambahkan');
         } else {
             return back()->with('error', 'Gagal menambahkan kategori');
@@ -193,29 +204,50 @@ class GalleryCategoryController extends Controller
             'new' => 'required|string|max:100'
         ]);
         
-        $categories = $this->getCategories();
+        $umbrellaCategories = $this->getUmbrellaCategories();
+        if (!is_array($umbrellaCategories)) {
+            $umbrellaCategories = [];
+        }
+
         $old = $validated['old'];
         $new = trim($validated['new']);
-        
-        // Cek apakah kategori baru sudah ada (kecuali nama lama)
-        if ($old !== $new && in_array($new, $categories)) {
-            return back()->with('error', 'Kategori dengan nama tersebut sudah ada');
-        }
-        
-        $index = array_search($old, $categories);
-        if ($index !== false) {
-            $categories[$index] = $new;
-            // Re-index array untuk memastikan konsistensi
-            $categories = array_values($categories);
-            
-            if ($this->saveCategories($categories)) {
-                return back()->with('status', 'Kategori berhasil diubah dari "' . $old . '" menjadi "' . $new . '"');
-            } else {
-                return back()->with('error', 'Gagal menyimpan perubahan kategori');
+
+        $isAssoc = array_keys($umbrellaCategories) !== range(0, count($umbrellaCategories) - 1);
+
+        if ($isAssoc) {
+            if ($old !== $new && array_key_exists($new, $umbrellaCategories)) {
+                return back()->with('error', 'Kategori dengan nama tersebut sudah ada');
             }
+
+            if (!array_key_exists($old, $umbrellaCategories)) {
+                return back()->with('error', 'Kategori "' . $old . '" tidak ditemukan');
+            }
+
+            $updated = [];
+            foreach ($umbrellaCategories as $key => $value) {
+                $newKey = $key === $old ? $new : $key;
+                $updated[$newKey] = $value;
+            }
+            $umbrellaCategories = $updated;
+        } else {
+            if ($old !== $new && in_array($new, $umbrellaCategories, true)) {
+                return back()->with('error', 'Kategori dengan nama tersebut sudah ada');
+            }
+
+            $index = array_search($old, $umbrellaCategories, true);
+            if ($index === false) {
+                return back()->with('error', 'Kategori "' . $old . '" tidak ditemukan');
+            }
+
+            $umbrellaCategories[$index] = $new;
+            $umbrellaCategories = array_values($umbrellaCategories);
         }
         
-        return back()->with('error', 'Kategori "' . $old . '" tidak ditemukan');
+        if ($this->saveUmbrellaCategories($umbrellaCategories)) {
+            return back()->with('status', 'Kategori berhasil diubah dari "' . $old . '" menjadi "' . $new . '"');
+        } else {
+            return back()->with('error', 'Gagal menyimpan perubahan kategori');
+        }
     }
 
     // Menghapus kategori
@@ -223,18 +255,28 @@ class GalleryCategoryController extends Controller
     {
         $validated = $request->validate(['name' => 'required|string']);
         
-        $categories = $this->getCategories();
+        $umbrellaCategories = $this->getUmbrellaCategories();
+        if (!is_array($umbrellaCategories)) {
+            $umbrellaCategories = [];
+        }
+
         $name = $validated['name'];
-        
-        // Cek apakah kategori ada
-        if (!in_array($name, $categories)) {
-            return back()->with('error', 'Kategori "' . $name . '" tidak ditemukan');
+
+        $isAssoc = array_keys($umbrellaCategories) !== range(0, count($umbrellaCategories) - 1);
+
+        if ($isAssoc) {
+            if (!array_key_exists($name, $umbrellaCategories)) {
+                return back()->with('error', 'Kategori "' . $name . '" tidak ditemukan');
+            }
+            unset($umbrellaCategories[$name]);
+        } else {
+            if (!in_array($name, $umbrellaCategories, true)) {
+                return back()->with('error', 'Kategori "' . $name . '" tidak ditemukan');
+            }
+            $umbrellaCategories = array_values(array_diff($umbrellaCategories, [$name]));
         }
         
-        // Hapus kategori dan re-index array
-        $categories = array_values(array_diff($categories, [$name]));
-        
-        if ($this->saveCategories($categories)) {
+        if ($this->saveUmbrellaCategories($umbrellaCategories)) {
             return back()->with('status', 'Kategori "' . $name . '" berhasil dihapus');
         } else {
             return back()->with('error', 'Gagal menghapus kategori');

@@ -8,7 +8,7 @@
             <div class="vm-subtitle">Atur jadwal kegiatan sekolah</div>
         </div>
         <div class="ms-3 d-none d-md-block">
-            <a href="{{ route('admin.agendas.create') }}" class="btn btn-primary">+ Buat Agenda</a>
+            <a href="{{ route('admin.agendas.create') }}" class="btn btn-primary btn-pill">+ Buat Agenda</a>
         </div>
     </div>
   </div>
@@ -46,6 +46,6 @@
     </div>
 </div>
 <div class="mt-3 d-md-none">
-    <a href="{{ route('admin.agendas.create') }}" class="btn btn-primary w-100">+ Buat Agenda</a>
+    <a href="{{ route('admin.agendas.create') }}" class="btn btn-primary btn-pill w-100">+ Buat Agenda</a>
 </div>
 @endsection

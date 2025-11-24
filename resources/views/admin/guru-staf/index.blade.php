@@ -9,7 +9,7 @@
             <div class="vm-subtitle">Upload, ubah, dan hapus foto guru dan staf</div>
         </div>
         <div class="ms-3 d-none d-md-block">
-            <a href="{{ route('admin.guru-staf.create') }}" class="btn btn-primary">+ Upload Foto</a>
+            <a href="{{ route('admin.guru-staf.create') }}" class="btn btn-primary btn-pill">+ Upload Foto</a>
         </div>
     </div>
   </div>
@@ -54,7 +54,7 @@
                 </div>
                 <div class="h6 mb-1">Belum ada data</div>
                 <p class="text-muted small mb-3">Unggah foto pertama untuk mulai menampilkan Guru & Staf.</p>
-                <a href="{{ route('admin.guru-staf.create') }}" class="btn btn-primary">
+                <a href="{{ route('admin.guru-staf.create') }}" class="btn btn-primary btn-pill">
                     <i class="ri-add-line me-1"></i> Upload Foto
                 </a>
             </div>
@@ -63,7 +63,7 @@
     </div>
 </div>
 <div class="mt-3 d-md-none">
-    <a href="{{ route('admin.guru-staf.create') }}" class="btn btn-primary w-100">+ Upload Foto</a>
+    <a href="{{ route('admin.guru-staf.create') }}" class="btn btn-primary btn-pill w-100">+ Upload Foto</a>
     <a href="{{ route('guru-staf') }}" class="btn btn-light w-100 mt-2" target="_blank"><i class="ri-external-link-line me-1"></i> Lihat Halaman Publik</a>
 </div>
 @endsection

@@ -8,7 +8,7 @@
         <div class="vm-subtitle">Berita dan pengumuman sekolah</div>
       </div>
       <div class="ms-3 d-none d-md-block">
-        <a href="{{ route('admin.informations.create') }}" class="btn btn-primary">+ Tambah Informasi</a>
+        <a href="{{ route('admin.informations.create') }}" class="btn btn-primary btn-pill">+ Tambah Informasi</a>
       </div>
     </div>
   </div>
@@ -51,6 +51,6 @@
   </div>
 </div>
 <div class="mt-3 d-md-none">
-  <a href="{{ route('admin.informations.create') }}" class="btn btn-primary w-100">+ Tambah Informasi</a>
+  <a href="{{ route('admin.informations.create') }}" class="btn btn-primary btn-pill w-100">+ Tambah Informasi</a>
 </div>
 @endsection

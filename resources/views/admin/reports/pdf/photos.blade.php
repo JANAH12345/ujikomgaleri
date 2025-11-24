@@ -236,28 +236,27 @@
                     $photo = $report['photo'];
                     $stats = $report['stats'];
                     $totalInteractions = $stats['likes'] + $stats['dislikes'] + $stats['downloads'];
-                    
-                    // Get image URL
+
+                    // Get image path on disk
                     if ($photo->filename) {
                         $imagePath = public_path('uploads/gallery/' . $photo->filename);
-                    } elseif ($photo->image_path) {
+                    } elseif (!empty($photo->image_path)) {
                         $imagePath = storage_path('app/public/' . $photo->image_path);
                     } else {
                         $imagePath = null;
                     }
-                    
-                    // Convert to base64 for PDF
-                    $imageData = null;
+
+                    // Prepare image path for PDF (use file path instead of base64 to reduce HTML size)
+                    $imagePathForPdf = null;
                     if ($imagePath && file_exists($imagePath)) {
-                        $imageData = base64_encode(file_get_contents($imagePath));
-                        $imageType = pathinfo($imagePath, PATHINFO_EXTENSION);
+                        $imagePathForPdf = str_replace('\\', '/', $imagePath);
                     }
                 @endphp
                 <tr>
                     <td style="text-align: center;">{{ $index + 1 }}</td>
                     <td style="text-align: center;">
-                        @if($imageData)
-                            <img src="data:image/{{ $imageType }};base64,{{ $imageData }}" class="photo-thumb" alt="foto">
+                        @if($imagePathForPdf)
+                            <img src="{{ $imagePathForPdf }}" class="photo-thumb" alt="foto">
                         @else
                             <div class="no-photo">
                                 <span style="font-size: 20px;">&#128247;</span>

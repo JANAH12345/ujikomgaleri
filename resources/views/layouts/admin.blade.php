@@ -138,7 +138,7 @@
         </div>
         <ul class="admin-menu">
             <li><a class="{{ request()->is('admin/dashboard') ? 'active' : '' }}" href="{{ route('admin.dashboard') }}"><i class="ri-dashboard-2-line"></i> Dashboard</a></li>
-            <li><a class="{{ request()->is('admin/guru-staf*') ? 'active' : '' }}" href="{{ route('admin.guru-staf.index') }}"><i class="ri-home-5-line"></i> Kelola Beranda</a></li>
+            <li><a class="{{ request()->is('admin/guru-staf*') ? 'active' : '' }}" href="{{ route('admin.guru-staf.index') }}"><i class="ri-home-5-line"></i> Kelola Guru dan Staf</a></li>
             <li><a class="{{ request()->is('admin/informations*') ? 'active' : '' }}" href="{{ route('admin.informations.index') }}"><i class="ri-article-line"></i> Kelola Informasi</a></li>
             <li><a class="{{ request()->is('admin/agendas*') ? 'active' : '' }}" href="{{ route('admin.agendas.index') }}"><i class="ri-calendar-event-line"></i> Kelola Agenda</a></li>
             <li><a class="{{ request()->is('admin/gallery') ? 'active' : '' }}" href="{{ route('admin.gallery.index') }}"><i class="ri-image-2-line"></i> Kelola Galeri</a></li>

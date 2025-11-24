@@ -119,12 +119,12 @@
             <div class="card p-3 h-100">
                 <h5 class="mb-2 fw-semibold" style="letter-spacing: 0.3px; font-size: 1.1rem;">Aksi Cepat</h5>
                 <div class="d-flex flex-wrap gap-2">
-                    <a class="btn btn-primary" href="{{ route('admin.posts.create') }}"><i class="ri-add-line me-1"></i> Informasi Baru</a>
-                    <a class="btn btn-primary" href="{{ route('admin.agendas.create') }}"><i class="ri-add-line me-1"></i> Agenda Baru</a>
-                    <a class="btn btn-primary" href="{{ route('admin.gallery.create') }}"><i class="ri-upload-2-line me-1"></i> Upload Foto</a>
-                    <a class="btn btn-primary" href="{{ route('admin.guru-staf.create') }}"><i class="ri-user-add-line me-1"></i> Upload Guru/Staf</a>
-                    <a class="btn btn-primary" href="{{ route('admin.gallery.categories.index') }}"><i class="ri-folders-line me-1"></i> Kategori Galeri</a>
-                    <a class="btn btn-primary" href="{{ route('admin.users.index') }}"><i class="ri-shield-user-line me-1"></i> Manajemen Admin</a>
+                    <a class="btn btn-primary btn-pill" href="{{ route('admin.posts.create') }}"><i class="ri-add-line me-1"></i> Informasi Baru</a>
+                    <a class="btn btn-primary btn-pill" href="{{ route('admin.agendas.create') }}"><i class="ri-add-line me-1"></i> Agenda Baru</a>
+                    <a class="btn btn-primary btn-pill" href="{{ route('admin.gallery.create') }}"><i class="ri-upload-2-line me-1"></i> Upload Foto</a>
+                    <a class="btn btn-primary btn-pill" href="{{ route('admin.guru-staf.create') }}"><i class="ri-user-add-line me-1"></i> Upload Guru/Staf</a>
+                    <a class="btn btn-primary btn-pill" href="{{ route('admin.gallery.categories.index') }}"><i class="ri-folders-line me-1"></i> Kategori Galeri</a>
+                    <a class="btn btn-primary btn-pill" href="{{ route('admin.users.index') }}"><i class="ri-shield-user-line me-1"></i> Manajemen Admin</a>
                 </div>
             </div>
         </div>

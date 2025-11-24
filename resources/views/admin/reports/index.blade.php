@@ -15,7 +15,7 @@
   </div>
 
   <!-- Statistics Cards -->
-  <div class="row g-3 mb-3">
+  <div class="row g-3 mb-3 reports-stats-row">
     <div class="col-md-6 col-lg-3">
       <div class="card border-0 shadow-sm rounded-4 h-100">
         <div class="card-body">

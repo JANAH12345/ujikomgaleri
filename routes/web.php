@@ -86,12 +86,16 @@ Route::post('/gallery/comment', [GalleryController::class, 'addComment'])->middl
         $mimeType = $mimeTypes[$extension] ?? 'image/jpeg';
         
         // Log the download
-        if (class_exists(DownloadLogController::class)) {
-            try {
-                app(DownloadLogController::class)->store($request);
-            } catch (\Exception $e) {
-                // Ignore log errors
-            }
+        try {
+            DownloadLog::create([
+                'user_id' => Auth::id(),
+                'photo_id' => (string) $request->input('photo_id'),
+                'url' => asset('uploads/gallery/' . $filename),
+                'filename' => $filename,
+                'ip' => $request->ip(),
+            ]);
+        } catch (\Exception $e) {
+            // Ignore log errors
         }
         
         // Clean filename for download (remove prefix)

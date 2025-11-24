@@ -1,7 +1,7 @@
 @extends('layouts.admin')
 @section('content')
 <div class="d-flex align-items-center justify-content-between mb-3">
-    <h4 class="mb-0">Kelola Beranda</h4>
+    <h4 class="mb-0">Kelola Guru dan Staf</h4>
     <a href="{{ route('admin.guru-staf.index') }}" class="btn btn-primary"><i class="fas fa-users"></i> Kelola Guru & Staf</a>
     
 </div>

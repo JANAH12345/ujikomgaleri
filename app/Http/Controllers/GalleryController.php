@@ -137,6 +137,19 @@ class GalleryController extends Controller
     }
     public function reactToPhoto(Request $request)
     {
+        // Normalize reaction input to support both 'reaction' and legacy 'action' field
+        $reactionInput = $request->input('reaction', $request->input('action'));
+
+        // Map legacy 'remove' to unified 'clear' action
+        if ($reactionInput === 'remove') {
+            $reactionInput = 'clear';
+        }
+
+        // Ensure the request always has a 'reaction' key for validation and later logic
+        if ($reactionInput !== null) {
+            $request->merge(['reaction' => $reactionInput]);
+        }
+
         $validated = $request->validate([
             'photo_id' => ['required', 'string'],
             'reaction' => ['required', 'string', Rule::in(['like', 'dislike', 'clear'])]
