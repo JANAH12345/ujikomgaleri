@@ -22,7 +22,7 @@
                     </div>
                     <div class="tile-icon"><i class="ri-article-line fs-5"></i></div>
                 </div>
-                <a href="{{ route('admin.posts.index') }}" class="text-decoration-none small d-inline-flex align-items-center mt-2">Kelola Informasi <i class="ri-arrow-right-line ms-1"></i></a>
+                <a href="{{ route('admin.informations.index') }}" class="text-decoration-none small d-inline-flex align-items-center mt-2">Kelola Informasi <i class="ri-arrow-right-line ms-1"></i></a>
             </div>
         </div>
         <div class="col-md-4">
@@ -56,7 +56,7 @@
             <div class="card p-3 h-100">
                 <div class="d-flex justify-content-between align-items-center mb-2">
                     <h5 class="mb-0 fw-semibold" style="letter-spacing: 0.3px; font-size: 1.1rem;">Informasi Terbaru</h5>
-                    <a href="{{ route('admin.posts.index') }}" class="btn btn-sm btn-light">Lihat Semua</a>
+                    <a href="{{ route('admin.informations.index') }}" class="btn btn-sm btn-light">Lihat Semua</a>
                 </div>
                 <ul class="list-clean">
                     @forelse(($latestInfo ?? []) as $it)
@@ -119,7 +119,7 @@
             <div class="card p-3 h-100">
                 <h5 class="mb-2 fw-semibold" style="letter-spacing: 0.3px; font-size: 1.1rem;">Aksi Cepat</h5>
                 <div class="d-flex flex-wrap gap-2">
-                    <a class="btn btn-primary btn-pill" href="{{ route('admin.posts.create') }}"><i class="ri-add-line me-1"></i> Informasi Baru</a>
+                    <a class="btn btn-primary btn-pill" href="{{ route('admin.informations.create') }}"><i class="ri-add-line me-1"></i> Informasi Baru</a>
                     <a class="btn btn-primary btn-pill" href="{{ route('admin.agendas.create') }}"><i class="ri-add-line me-1"></i> Agenda Baru</a>
                     <a class="btn btn-primary btn-pill" href="{{ route('admin.gallery.create') }}"><i class="ri-upload-2-line me-1"></i> Upload Foto</a>
                     <a class="btn btn-primary btn-pill" href="{{ route('admin.guru-staf.create') }}"><i class="ri-user-add-line me-1"></i> Upload Guru/Staf</a>

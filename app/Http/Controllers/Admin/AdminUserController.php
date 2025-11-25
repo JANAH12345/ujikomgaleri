@@ -47,7 +47,7 @@ class AdminUserController extends Controller
         $validated = $request->validate([
             'username' => 'required|string|max:255|unique:petugas',
             'password' => 'required|min:8|confirmed',
-            'role' => 'required|in:admin,guest',
+            'role' => 'required|in:admin',
         ]);
 
         Petugas::create($validated);
@@ -96,7 +96,7 @@ class AdminUserController extends Controller
         $validated = $request->validate([
             'username' => 'required|string|max:255|unique:petugas,username,' . $id,
             'password' => 'nullable|min:8|confirmed',
-            'role' => 'required|in:admin,guest',
+            'role' => 'required|in:admin',
         ]);
 
         if (!empty($validated['password'])) {

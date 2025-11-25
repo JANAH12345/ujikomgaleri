@@ -51,9 +51,8 @@
           <select class="form-select @error('role') is-invalid @enderror" id="role" name="role" required>
             <option value="">Pilih Role</option>
             <option value="admin" {{ old('role', $user->role) === 'admin' ? 'selected' : '' }}>Admin</option>
-            <option value="guest" {{ old('role', $user->role) === 'guest' ? 'selected' : '' }}>Guest</option>
           </select>
-          <small class="text-muted">Admin dapat mengelola petugas, Guest hanya dapat melihat</small>
+          <small class="text-muted">Admin dapat mengelola petugas</small>
           @error('role')
             <div class="invalid-feedback">{{ $message }}</div>
           @enderror
